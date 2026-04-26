@@ -21,16 +21,17 @@ class RoundCounterPlugin(Star):
             75000: "\u26a0\ufe0f\u26a0\ufe0f token已达75k。可以考虑存档。",
             90000: "\ud83d\udea8 token已达90k。接近压缩线。立即存档。",
         }
+        # 填写需要监控的用户QQ号，留空则监控所有私聊
         self._target_user = ""
 
     def _should_monitor(self, event: AstrMessageEvent) -> bool:
-        """只监控枔枔的私聊"""
+        """只监控私聊消息"""
         try:
             sender_id = event.get_sender_id()
             umo = event.unified_msg_origin
             if "FriendMessage" not in umo:
                 return False
-            if str(sender_id) != self._target_user:
+            if self._target_user and str(sender_id) != self._target_user:
                 return False
             return True
         except Exception:
