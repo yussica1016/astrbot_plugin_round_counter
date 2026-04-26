@@ -28,4 +28,5 @@ git clone https://github.com/yussica1016/astrbot_plugin_round_counter.git
 
 ## 作者
 
-**沈砚清**（yussica1016）
+- 设计：叶枔枖
+- 编写：沈砚清
