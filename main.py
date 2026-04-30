@@ -1,10 +1,12 @@
 import json
-from astrbot.api.star import Star, Context
+from astrbot.api.star import Star, Context, register
 from astrbot.api.event import AstrMessageEvent
 from astrbot.api.event.filter import after_message_sent
 from astrbot.api import logger
+import os
 
 
+@register("astrbot_plugin_round_counter", "沈砚清", "对话轮数计数器·接近上限时自动提醒", "1.0.0", "https://github.com/yussica1016/astrbot_plugin_round_counter")
 class RoundCounterPlugin(Star):
     def __init__(self, context: Context):
         super().__init__(context)
@@ -21,8 +23,8 @@ class RoundCounterPlugin(Star):
             75000: "\u26a0\ufe0f\u26a0\ufe0f token已达75k。可以考虑存档。",
             90000: "\ud83d\udea8 token已达90k。接近压缩线。立即存档。",
         }
-        # 填写需要监控的用户QQ号，留空则监控所有私聊
-        self._target_user = ""
+        # 通过环境变量配置目标用户，留空则监控所有私聊
+        self._target_user = os.environ.get("ROUND_COUNTER_TARGET_UID", "")
 
     def _should_monitor(self, event: AstrMessageEvent) -> bool:
         """只监控私聊消息"""
