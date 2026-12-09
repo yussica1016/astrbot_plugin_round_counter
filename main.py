@@ -53,7 +53,8 @@ class RoundCounterPlugin(Star):
             if not conv or not conv.history:
                 return 0
 
-            history = json.loads(conv.history)
+            # 新版 AstrBot 里 history 可能已经是列表，旧版是 JSON 字符串；直接 json.loads 列表会报错，插件就一直不提醒
+            history = conv.history if isinstance(conv.history, list) else json.loads(conv.history)
             if not isinstance(history, list):
                 return 0
 
@@ -78,7 +79,8 @@ class RoundCounterPlugin(Star):
             if not conv or not conv.history:
                 return 0
 
-            history = json.loads(conv.history)
+            # 新版 AstrBot 里 history 可能已经是列表，旧版是 JSON 字符串；直接 json.loads 列表会报错，插件就一直不提醒
+            history = conv.history if isinstance(conv.history, list) else json.loads(conv.history)
             if not isinstance(history, list):
                 return 0
 
