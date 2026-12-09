@@ -22,9 +22,9 @@ cd /AstrBot/data/plugins/
 git clone https://github.com/yussica1016/astrbot_plugin_round_counter.git
 ```
 
-## 开源协议
+## 许可
 
-本项目基于 [GNU General Public License v3.0](LICENSE) 开源。
+© 2026 叶枔枖，保留所有权利。源码公开可见但不开源：仅限个人非商业使用，禁止商用、转载分发和发布修改版，详见 [LICENSE](LICENSE)。
 
 ## 作者
 
