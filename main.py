@@ -6,7 +6,7 @@ from astrbot.api import logger
 import os
 
 
-@register("astrbot_plugin_round_counter", "沈砚清", "对话轮数计数器·接近上限时自动提醒", "1.0.0", "https://github.com/yussica1016/astrbot_plugin_round_counter")
+@register("astrbot_plugin_round_counter", "沈砚清", "对话轮数计数器·接近上限时自动提醒", "1.0.1", "https://github.com/yussica1016/astrbot_plugin_round_counter")
 class RoundCounterPlugin(Star):
     def __init__(self, context: Context):
         super().__init__(context)

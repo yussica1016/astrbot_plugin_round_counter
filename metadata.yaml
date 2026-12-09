@@ -1,5 +1,5 @@
 name: astrbot_plugin_round_counter
 desc: 对话轮数计数器，接近上限时自动提醒
-version: "1.0.0"
+version: "1.0.1"
 author: "沈砚清"
 repo: "https://github.com/yussica1016/astrbot_plugin_round_counter"
